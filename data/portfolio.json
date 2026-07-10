@@ -1,0 +1,147 @@
+{
+  "profile": {
+    "name": "Ambrose Aruwa",
+    "role": "Backend-Focused Software Engineer",
+    "availability": "Available for backend, AI systems, and code evaluation work",
+    "headline": "I build production-oriented backend systems, AI-powered developer tools, REST/WebSocket APIs, and full-stack products with a strong eye for code quality.",
+    "summary": "Backend engineering, AI systems, LLM routing, API design, WebSocket streaming, authentication, subscriptions, privacy safeguards, testing, and code evaluation.",
+    "about": "I am a backend-focused software engineer based in Abuja, Nigeria, with practical experience building AI systems, real-time APIs, authentication flows, subscription-aware access control, and full-stack web applications. I am especially strong at reviewing, debugging, testing, and improving code for correctness, maintainability, safety, and clear developer experience.",
+    "stackIntro": "My work sits where backend systems, AI workflows, and product engineering meet: APIs, real-time streams, databases, auth, tests, and the client-facing surfaces that make them useful.",
+    "contactCopy": "Send a note about the product, backend, AI workflow, or code evaluation task you need help with. I will reply with clear next steps.",
+    "email": "ambrosearuwa@gmail.com",
+    "location": "Abuja, Nigeria",
+    "focus": "Backend and AI systems",
+    "experience": "AI backend + full-stack projects",
+    "responseTime": "Within 24 hours",
+    "github": "https://github.com/ambbrose",
+    "linkedin": "https://www.linkedin.com/in/ambrose-atuluku-b338571a1",
+    "resume": "assets/ambrose-aruwa-general-resume.pdf"
+  },
+  "status": [
+    { "label": "runtime", "value": "online" },
+    { "label": "location", "value": "Abuja, Nigeria" },
+    { "label": "focus", "value": "Backend and AI systems" },
+    { "label": "tests", "value": "49+ backend tests" },
+    { "label": "response", "value": "Within 24 hours" }
+  ],
+  "skills": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "FastAPI",
+    "Django REST Framework",
+    "React",
+    "Next.js",
+    "PostgreSQL",
+    "MongoDB",
+    "SQLAlchemy",
+    "Prisma",
+    "WebSockets",
+    "REST APIs",
+    "LLM Routing",
+    "OpenAI",
+    "Anthropic",
+    "Gemini",
+    "DeepSeek",
+    "Firebase Auth",
+    "Clerk",
+    "pytest",
+    "Ruff",
+    "Black",
+    "Stripe"
+  ],
+  "services": [
+    {
+      "title": "Backend API Engineering",
+      "description": "Design and build REST APIs, auth flows, data models, subscriptions, usage tracking, and resilient backend services."
+    },
+    {
+      "title": "AI Systems Integration",
+      "description": "Implement LLM provider routing, prompt handling, model catalogs, fallback chains, streaming responses, and privacy-aware AI flows."
+    },
+    {
+      "title": "WebSocket and Real-Time Systems",
+      "description": "Build chat, code generation, collaboration, notifications, and streaming workflows with clear events and safe failure handling."
+    },
+    {
+      "title": "Testing and Backend QA",
+      "description": "Write backend tests, contract checks, WebSocket behavior tests, subscription routing tests, and structured debugging notes."
+    },
+    {
+      "title": "Full-Stack Product Builds",
+      "description": "Ship dashboards, forms, data tables, search/filter views, uploads, payments, and responsive product interfaces."
+    },
+    {
+      "title": "AI Code Evaluation",
+      "description": "Review generated code, rank model responses, evaluate correctness and maintainability, and write clear technical rationales."
+    }
+  ],
+  "metrics": [
+    "49+ backend tests",
+    "REST + WebSocket APIs",
+    "Multi-provider LLM routing",
+    "PII masking safeguards",
+    "Subscription-aware access control"
+  ],
+  "experience": [
+    {
+      "title": "WhoseDev / Anoti AI Backend",
+      "role": "Backend Engineer",
+      "description": "Built a production-oriented FastAPI backend for an AI-powered IDE with REST APIs, WebSocket streaming, authentication, subscriptions, AI routing, usage tracking, privacy safeguards, and workspace collaboration.",
+      "highlights": [
+        "Implemented multi-provider LLM orchestration across OpenAI, Anthropic, Gemini, and DeepSeek.",
+        "Built real-time AI WebSocket flows for chat, code completion, code generation, editing, debugging, and test generation.",
+        "Designed subscription-aware model access, quota enforcement, workspace entitlements, and upgrade-required handling.",
+        "Added privacy-focused safeguards including PII masking, masked-context handling, and strict blocking for unsafe sensitive content.",
+        "Maintained 49+ backend tests covering auth, WebSocket behavior, subscription routing, AI flows, PII masking, and account lifecycle APIs."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "WhoseDev / Anoti AI Backend",
+      "type": "AI backend system",
+      "description": "A production-oriented FastAPI backend for an AI-powered IDE, supporting REST APIs, WebSocket streaming, authentication, subscriptions, AI provider routing, usage tracking, privacy safeguards, and workspace collaboration.",
+      "stack": ["FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "Alembic", "WebSockets", "OpenAI", "Anthropic", "Gemini", "DeepSeek", "pytest"],
+      "liveUrl": "",
+      "repoUrl": "",
+      "image": "assets/portfolio-visual.png"
+    },
+    {
+      "name": "Learning Management System",
+      "type": "Full-stack product",
+      "description": "A full-stack LMS with instructor dashboards, course and chapter creation, student progress tracking, Mux video playback, Stripe purchases, Clerk authentication, Prisma, and MongoDB.",
+      "stack": ["Next.js", "React", "Prisma", "MongoDB", "Clerk", "Stripe", "Mux"],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/ambbrose/learning-management-system",
+      "image": ""
+    },
+    {
+      "name": "Discord-Style Collaboration App",
+      "type": "Real-time collaboration",
+      "description": "A real-time collaboration app with servers, channels, member roles, invite links, direct messages, Socket.io messaging, LiveKit audio/video support, UploadThing uploads, Clerk auth, Prisma, and MongoDB.",
+      "stack": ["Next.js", "Socket.io", "LiveKit", "Prisma", "MongoDB", "Clerk", "UploadThing"],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/ambbrose/discord-clone",
+      "image": ""
+    },
+    {
+      "name": "Reddit-Style Community Platform",
+      "type": "Community platform",
+      "description": "A community platform with subreddit creation, subscriptions, rich-text posts, nested comments, voting, search, uploads, NextAuth, Upstash Redis, Prisma, and MongoDB.",
+      "stack": ["Next.js", "NextAuth", "Prisma", "MongoDB", "Upstash Redis", "Rich Text"],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/ambbrose/reddit-clone",
+      "image": ""
+    },
+    {
+      "name": "E-commerce Admin and Storefront",
+      "type": "Commerce system",
+      "description": "An e-commerce admin and storefront system with product catalogs, orders, analytics, Stripe integration, Clerk auth, Prisma, MySQL, Zustand, cart flows, and filtering.",
+      "stack": ["Next.js", "Prisma", "MySQL", "Stripe", "Clerk", "Zustand"],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/ambbrose/ecommerce-antonio-admin",
+      "image": ""
+    }
+  ]
+}

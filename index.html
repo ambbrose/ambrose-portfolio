@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Software Engineer Portfolio</title>
+    <meta
+      name="description"
+      content="Terminal-inspired software engineer portfolio powered by a JSON content file."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=boot-sequence-3" />
+  </head>
+  <body id="top" class="preboot">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Portfolio home">
+        <span class="prompt-mark">~/</span>
+        <span data-bind="profile.name">loading...</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#projects">./projects</a>
+        <a href="#experience">./experience</a>
+        <a href="#stack">./stack</a>
+        <a href="#contact">./contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="theme-switcher" aria-label="Theme selector">
+          <button type="button" data-theme-choice="matrix" aria-label="Use matrix theme" title="Matrix">M</button>
+          <button type="button" data-theme-choice="amber" aria-label="Use amber theme" title="Amber">A</button>
+          <button type="button" data-theme-choice="cyan" aria-label="Use cyan theme" title="Cyan">C</button>
+          <button type="button" data-theme-choice="light" aria-label="Use light theme" title="Light">L</button>
+        </div>
+        <a class="header-link" data-link="github" href="https://github.com" target="_blank" rel="noreferrer">
+          git remote
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="terminal-window hero-terminal">
+          <div class="terminal-top">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">portfolio.sh</span>
+          </div>
+          <div class="terminal-screen">
+            <p class="line" data-boot-line>
+              <span class="line-no">01</span>
+              <span class="prompt">visitor@portfolio</span>
+              <span class="cmd">whoami</span>
+            </p>
+            <h1 id="hero-title">
+              <span data-bind="profile.role" data-typewrite="role">Software Engineer</span><span class="cursor" aria-hidden="true"></span>
+            </h1>
+            <p class="hero-copy" data-bind="profile.headline" data-typewrite="headline">
+              Building web products, APIs, dashboards, and developer tools.
+            </p>
+            <div class="terminal-output">
+              <p data-boot-line><span class="key">name</span>: <span data-bind="profile.name">Your Name</span></p>
+              <p data-boot-line><span class="key">availability</span>: <span data-bind="profile.availability">Available</span></p>
+              <p data-boot-line><span class="key">location</span>: <span data-bind="profile.location">Remote</span></p>
+              <p data-boot-line><span class="key">focus</span>: <span data-bind="profile.focus">Full-stack web apps</span></p>
+            </div>
+            <div class="hero-actions">
+              <a class="button primary" href="#projects">$ ls projects</a>
+              <a class="button" href="#contact">$ contact --brief</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="terminal-window system-panel" aria-label="System status">
+          <div class="terminal-top">
+            <span class="dot green"></span>
+            <span class="terminal-title">status.log</span>
+          </div>
+          <div class="terminal-screen compact">
+            <p class="line"><span class="prompt">system</span> boot complete</p>
+            <div class="status-grid" data-status></div>
+            <div class="quick-links">
+              <a data-link="github" href="https://github.com" target="_blank" rel="noreferrer">github</a>
+              <a data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noreferrer">linkedin</a>
+              <a data-link="resume" href="#" target="_blank" rel="noreferrer">resume</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="command-strip" aria-label="Portfolio summary">
+        <p>
+          <span class="prompt">$ cat summary.txt</span>
+          <span data-bind="profile.summary">
+            Full-stack engineering, frontend systems, APIs, automation, and developer tooling.
+          </span>
+        </p>
+      </section>
+
+      <section class="section split-section experience-section" id="experience" aria-labelledby="experience-title">
+        <div>
+          <p class="eyebrow">$ cat ai-systems.log</p>
+          <h2 id="experience-title">AI backend systems in production shape.</h2>
+          <p class="body-copy">
+            A focused view of the backend and AI systems work that best represents the kind of problems I can help solve.
+          </p>
+        </div>
+        <div class="experience-list" data-experience></div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="eyebrow">$ find ./projects -type f</p>
+          <h2 id="projects-title">Selected repositories and shipped builds.</h2>
+          <p class="section-note">Edit <code>data/portfolio.json</code> to update project content.</p>
+        </div>
+        <div class="project-grid" data-projects></div>
+      </section>
+
+      <section class="section split-section" id="stack" aria-labelledby="stack-title">
+        <div>
+          <p class="eyebrow">$ npm run stack</p>
+          <h2 id="stack-title">Tools I use to ship.</h2>
+          <p class="body-copy" data-bind="profile.stackIntro">
+            Reliable defaults, sharp tooling, and clean handoffs.
+          </p>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-top">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">skills.json</span>
+          </div>
+          <div class="terminal-screen">
+            <pre class="json-list" data-skills>{}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <p class="eyebrow">$ ./services --for-clients</p>
+          <h2 id="services-title">What you can hire me for.</h2>
+        </div>
+        <div class="service-grid" data-services></div>
+      </section>
+
+      <section class="section split-section about-section" id="about" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow">$ cat about.md</p>
+          <h2 id="about-title">Product-minded engineering.</h2>
+        </div>
+        <div>
+          <p class="body-copy" data-bind="profile.about">
+            I turn vague goals into scoped releases and maintainable software.
+          </p>
+          <div class="metric-grid" data-metrics></div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">$ open contact.sock</p>
+          <h2 id="contact-title">Have something useful to build?</h2>
+        </div>
+        <div class="terminal-window">
+          <div class="terminal-top">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">message.txt</span>
+          </div>
+          <div class="terminal-screen compact">
+            <p class="line">
+              <span class="prompt">to</span>
+              <span data-bind="profile.email">hello@example.com</span>
+            </p>
+            <p class="body-copy" data-bind="profile.contactCopy">
+              Tell me what you are building, the deadline, and where you need the most help.
+            </p>
+            <a class="button primary" data-email-link href="mailto:hello@example.com">$ send email</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; <span id="year"></span> <span data-bind="profile.name">Your Name</span></span>
+      <span class="data-source">source: data/portfolio.json</span>
+      <a href="#top">back to top</a>
+    </footer>
+
+    <script src="script.js?v=boot-sequence-3"></script>
+  </body>
+</html>

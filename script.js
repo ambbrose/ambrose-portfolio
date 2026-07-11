@@ -131,6 +131,7 @@ async function loadPortfolio() {
 function renderPortfolio(portfolio) {
   bindText(portfolio);
   bindLinks(portfolio.profile);
+  bindProfilePhoto(portfolio.profile);
   renderStatus(portfolio.status || []);
   renderProjects(portfolio.projects || []);
   renderExperience(portfolio.experience || []);
@@ -138,6 +139,15 @@ function renderPortfolio(portfolio) {
   renderServices(portfolio.services || []);
   renderMetrics(portfolio.metrics || []);
   document.title = `${portfolio.profile.name} | ${portfolio.profile.role}`;
+}
+
+function bindProfilePhoto(profile) {
+  const photo = $("[data-profile-photo]");
+  if (!photo) return;
+
+  photo.src = profile.photo || "";
+  photo.alt = profile.name || "Profile photo";
+  photo.closest(".profile-preview").hidden = !profile.photo;
 }
 
 function bindText(data) {

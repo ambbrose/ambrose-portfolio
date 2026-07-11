@@ -375,6 +375,34 @@ code {
   padding: 22px;
 }
 
+.profile-preview {
+  margin: 0 0 20px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(var(--accent-rgb), 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.035) 1px, transparent 1px),
+    var(--project-media-bg);
+  background-size: 16px 16px;
+}
+
+.profile-preview figcaption {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.profile-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid rgba(var(--accent-rgb), 0.26);
+  border-radius: 4px;
+  filter: saturate(0.94) contrast(1.04);
+}
+
 .line {
   display: flex;
   flex-wrap: wrap;

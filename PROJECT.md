@@ -66,13 +66,26 @@ Get-NetTCPConnection -LocalPort 5500 -ErrorAction SilentlyContinue |
 - [x] Static-site security and cache headers added.
 - [x] CSS and JavaScript freshness headers added.
 - [x] Structured data added.
+- [x] Review public resume privacy before sharing widely.
+- [ ] Decide whether to replace the public resume with a contact-light version.
 - [ ] Add custom domain.
 - [ ] Add live links for projects that are deployed.
 - [ ] Add stronger screenshots or media for the top projects.
-- [ ] Review public resume privacy before sharing widely.
+
+## Privacy Notes
+
+The public resume PDF currently includes direct contact and profile details:
+
+- Email address.
+- Phone number.
+- Abuja, Nigeria location.
+- GitHub, LinkedIn, X, and project repository links.
+
+This is normal for a job-search resume, but for a public portfolio it is worth deciding whether to keep the phone number public or publish a contact-light version that uses email and profile links only.
 
 ## Recommended Next Improvements
 
+- Decide whether the public resume should keep the phone number or use a contact-light version.
 - Add a custom domain such as `ambrosearuwa.dev` or `ambrosearuwa.com`.
 - Add live/demo links for any deployed projects.
 - Add one screenshot or short visual preview for each major project.

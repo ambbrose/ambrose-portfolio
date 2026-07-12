@@ -62,6 +62,7 @@ Get-NetTCPConnection -LocalPort 5500 -ErrorAction SilentlyContinue |
 - [x] Social preview image and metadata added.
 - [x] Featured backend case study added.
 - [x] Search crawler files added.
+- [x] Custom 404 page added.
 - [ ] Add custom domain.
 - [ ] Add live links for projects that are deployed.
 - [ ] Add stronger screenshots or media for the top projects.

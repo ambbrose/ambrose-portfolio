@@ -849,6 +849,21 @@ h3 {
   margin: 32px auto 0;
 }
 
+.error-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.error-terminal {
+  width: min(920px, 100%);
+}
+
+.error-terminal h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+}
+
 .muted {
   color: var(--muted);
 }

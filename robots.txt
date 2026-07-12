@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ambrose-aruwa.netlify.app/sitemap.xml

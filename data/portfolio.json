@@ -98,6 +98,28 @@
       ]
     }
   ],
+  "caseStudy": {
+    "project": "WhoseDev / Anoti AI Backend",
+    "eyebrow": "$ cat case-study/anoti-ai-backend.md",
+    "title": "A production-shaped AI backend for developer workflows.",
+    "summary": "The strongest proof point in this portfolio is the Anoti AI backend: a FastAPI system designed to support AI-assisted coding workflows with real-time streams, provider routing, account controls, privacy safeguards, and a testable service architecture.",
+    "problem": "AI coding products need more than a prompt box. They need reliable model access, streaming responses, user and workspace permissions, usage limits, safe context handling, and APIs that frontend teams can build against without guessing.",
+    "role": "I worked as the backend engineer, shaping the API surface, real-time WebSocket flows, AI provider orchestration, authentication/subscription behavior, privacy handling, and automated backend test coverage.",
+    "built": [
+      "REST APIs for accounts, workspaces, AI workflows, subscriptions, and usage tracking.",
+      "WebSocket streams for chat, code completion, code generation, editing, debugging, and test generation.",
+      "Multi-provider LLM routing across OpenAI, Anthropic, Gemini, and DeepSeek with model access rules.",
+      "Privacy safeguards including PII masking, masked-context handling, and strict blocking for sensitive content.",
+      "Backend tests covering auth, subscriptions, WebSocket behavior, AI flows, PII handling, and account lifecycle APIs."
+    ],
+    "proof": [
+      "49+ backend tests",
+      "REST + WebSocket APIs",
+      "Multi-provider LLM routing",
+      "Subscription-aware access control",
+      "PII masking safeguards"
+    ]
+  },
   "projects": [
     {
       "name": "WhoseDev / Anoti AI Backend",

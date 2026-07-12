@@ -133,6 +133,7 @@ function renderPortfolio(portfolio) {
   bindLinks(portfolio.profile);
   bindProfilePhoto(portfolio.profile);
   renderStatus(portfolio.status || []);
+  renderCaseStudy(portfolio.caseStudy);
   renderProjects(portfolio.projects || []);
   renderExperience(portfolio.experience || []);
   renderSkills(portfolio.skills || []);
@@ -189,6 +190,58 @@ function renderStatus(items) {
 
 function renderProjects(projects) {
   $("[data-projects]").innerHTML = projects.map(projectTemplate).join("");
+}
+
+function renderCaseStudy(caseStudy) {
+  const target = $("[data-case-study]");
+  const section = $("#case-study");
+  if (!target || !section) return;
+
+  if (!caseStudy) {
+    section.hidden = true;
+    return;
+  }
+
+  const proof = caseStudy.proof || [];
+  const built = caseStudy.built || [];
+
+  target.innerHTML = `
+    <article class="terminal-window case-study-terminal reveal-card">
+      <div class="terminal-top">
+        <span class="dot red"></span>
+        <span class="dot amber"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">${escapeHtml(slugify(caseStudy.project))}.md</span>
+      </div>
+      <div class="terminal-screen compact">
+        <div class="case-study-grid">
+          <div class="case-study-main">
+            <p class="project-type">featured project</p>
+            <h3>${escapeHtml(caseStudy.project)}</h3>
+            <dl class="case-study-points">
+              <div>
+                <dt>problem</dt>
+                <dd>${escapeHtml(caseStudy.problem)}</dd>
+              </div>
+              <div>
+                <dt>my role</dt>
+                <dd>${escapeHtml(caseStudy.role)}</dd>
+              </div>
+            </dl>
+          </div>
+          <aside class="case-study-proof" aria-label="Case study proof points">
+            ${proof.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}
+          </aside>
+        </div>
+        <div class="case-study-built">
+          <p class="prompt">$ shipped</p>
+          <ul class="terminal-list">
+            ${built.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    </article>
+  `;
 }
 
 function renderExperience(experienceItems) {

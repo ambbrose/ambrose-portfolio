@@ -2,6 +2,12 @@
 
 Terminal-inspired static portfolio powered by `data/portfolio.json`.
 
+Project status, launch checklist, and next improvements live in:
+
+```text
+PROJECT.md
+```
+
 ## Run Locally
 
 ```powershell

@@ -64,6 +64,7 @@ Get-NetTCPConnection -LocalPort 5500 -ErrorAction SilentlyContinue |
 - [x] Search crawler files added.
 - [x] Custom 404 page added.
 - [x] Static-site security and cache headers added.
+- [x] CSS and JavaScript freshness headers added.
 - [ ] Add custom domain.
 - [ ] Add live links for projects that are deployed.
 - [ ] Add stronger screenshots or media for the top projects.

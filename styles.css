@@ -585,7 +585,6 @@ h3 {
   width: min(1200px, calc(100% - 32px));
   margin: 0 auto;
   padding: 82px 0;
-  scroll-margin-top: 112px;
 }
 
 .section-heading {
@@ -885,6 +884,10 @@ h3 {
 }
 
 @media (max-width: 920px) {
+  html {
+    scroll-padding-top: 152px;
+  }
+
   .site-header,
   .hero,
   .section,
@@ -900,6 +903,7 @@ h3 {
     order: 3;
     grid-column: 1 / -1;
     justify-content: space-between;
+    max-width: 100%;
     overflow-x: auto;
   }
 
@@ -935,10 +939,6 @@ h3 {
 }
 
 @media (max-width: 560px) {
-  html {
-    scroll-padding-top: 142px;
-  }
-
   .header-link {
     display: none;
   }

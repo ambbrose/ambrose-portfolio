@@ -9,7 +9,6 @@ const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selec
 async function init() {
   applyTheme(getSavedTheme());
   $("#year").textContent = new Date().getFullYear();
-  bindAnchorScrolling();
   bindThemeSwitcher();
 
   try {
@@ -355,24 +354,19 @@ function renderLoadError(error) {
   $("main").insertAdjacentHTML("afterbegin", message);
 }
 
-function bindAnchorScrolling() {
-  $$('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const target = document.querySelector(link.getAttribute("href"));
-      if (!target) return;
-
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-}
-
 function scrollToCurrentHash() {
   if (!window.location.hash) return;
 
+  // JSON rendering can move the target after the browser's initial anchor jump.
   requestAnimationFrame(() => {
-    const target = document.querySelector(window.location.hash);
-    if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+    const hash = window.location.hash.slice(1);
+    let id = hash;
+    try {
+      id = decodeURIComponent(hash);
+    } catch {
+      // A malformed escape may still be part of a literal element ID.
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
   });
 }
 

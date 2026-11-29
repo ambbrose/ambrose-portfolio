@@ -2,11 +2,7 @@
 
 Terminal-inspired static portfolio powered by `data/portfolio.json`.
 
-Project status, launch checklist, and next improvements live in:
-
-```text
-PROJECT.md
-```
+See the [project tracker](PROJECT.md) for the live URL, launch checklist, and next improvements.
 
 ## Run Locally
 

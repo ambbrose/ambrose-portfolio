@@ -7,7 +7,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
 async function init() {
-  applyTheme(localStorage.getItem(THEME_KEY) || DEFAULT_THEME);
+  applyTheme(getSavedTheme());
   $("#year").textContent = new Date().getFullYear();
   bindAnchorScrolling();
   bindThemeSwitcher();
@@ -99,12 +99,24 @@ async function typeText(node, text, speed) {
   }
 }
 
+function getSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) || DEFAULT_THEME;
+  } catch {
+    return DEFAULT_THEME;
+  }
+}
+
 function bindThemeSwitcher() {
   $$("[data-theme-choice]").forEach((button) => {
     button.addEventListener("click", () => {
       const theme = button.dataset.themeChoice;
       applyTheme(theme);
-      localStorage.setItem(THEME_KEY, theme);
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch {
+        // The selected theme still applies for the current visit.
+      }
     });
   });
 }
@@ -163,11 +175,10 @@ function bindLinks(profile) {
   emailLink.href = `mailto:${profile.email}`;
 
   ["github", "linkedin", "resume"].forEach((key) => {
-    const link = $(`[data-link="${key}"]`);
-    if (!link) return;
-
-    link.href = profile[key] || "#";
-    link.hidden = !profile[key];
+    $$(`[data-link="${key}"]`).forEach((link) => {
+      link.href = profile[key] || "#";
+      link.hidden = !profile[key];
+    });
   });
 }
 

@@ -69,8 +69,21 @@ Get-NetTCPConnection -LocalPort 5500 -ErrorAction SilentlyContinue |
 - [x] Review public resume privacy before sharing widely.
 - [ ] Decide whether to replace the public resume with a contact-light version.
 - [ ] Add custom domain.
-- [ ] Add live links for projects that are deployed.
+- [ ] Add live links once the demos work for visitors without signing in. See the demo audit below.
 - [ ] Add stronger screenshots or media for the top projects.
+
+## Project Link Audit
+
+On 2026-11-29, all four public GitHub repository links returned HTTP 200. The demo URLs listed on those repositories did not load:
+
+| Project | Demo response |
+| --- | --- |
+| Learning Management System | HTTP 500 |
+| Discord-Style Collaboration App | HTTP 404 |
+| Reddit-Style Community Platform | HTTP 500 |
+| E-commerce Admin and Storefront | HTTP 404 |
+
+Keep the repository links visible and `liveUrl` empty until a demo opens and its main flow works in a signed-out browser. Screenshots are an alternative for projects without a working public demo.
 
 ## Privacy Notes
 

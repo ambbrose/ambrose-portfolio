@@ -61,6 +61,7 @@ Get-NetTCPConnection -LocalPort 5500 -ErrorAction SilentlyContinue |
 - [x] Theme switcher added.
 - [x] Social preview image and metadata added.
 - [x] Featured backend case study added.
+- [x] Add workflow previews and link the Anoti project to its backend case study.
 - [x] Search crawler files added.
 - [x] Custom 404 page added.
 - [x] Static-site security and cache headers added.
@@ -84,6 +85,8 @@ On 2026-11-29, all four public GitHub repository links returned HTTP 200. The de
 | E-commerce Admin and Storefront | HTTP 404 |
 
 Keep the repository links visible and `liveUrl` empty until a demo opens and its main flow works in a signed-out browser. Screenshots are an alternative for projects without a working public demo.
+
+Project cards currently show text workflows because the public repositories did not contain product screenshots. To add a real screenshot, place it in `assets/` and set the project's `image` path and `imageAlt` description in `data/portfolio.json`. The screenshot takes precedence over the text preview.
 
 ## Privacy Notes
 

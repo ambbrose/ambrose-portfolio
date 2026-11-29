@@ -214,6 +214,7 @@ function renderCaseStudy(caseStudy) {
 
   const proof = caseStudy.proof || [];
   const built = caseStudy.built || [];
+  const requestFlow = caseStudy.requestFlow || [];
 
   target.innerHTML = `
     <article class="terminal-window case-study-terminal reveal-card">
@@ -243,6 +244,19 @@ function renderCaseStudy(caseStudy) {
             ${proof.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}
           </aside>
         </div>
+        ${requestFlow.length ? `
+          <div class="case-study-flow">
+            <h4 id="request-flow-title">From IDE request to streamed response</h4>
+            <ol aria-labelledby="request-flow-title">
+              ${requestFlow.map((step) => `
+                <li>
+                  <strong>${escapeHtml(step.title)}</strong>
+                  <p>${escapeHtml(step.detail)}</p>
+                </li>
+              `).join("")}
+            </ol>
+          </div>
+        ` : ""}
         <div class="case-study-built">
           <p class="prompt">$ shipped</p>
           <ul class="terminal-list">
@@ -281,9 +295,23 @@ function experienceTemplate(item) {
 }
 
 function projectTemplate(project, index) {
-  const image = project.image
-    ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.name)} screenshot" />`
-    : `<div class="placeholder-art" aria-hidden="true">${asciiProject(index)}</div>`;
+  let media = "";
+  if (project.image) {
+    media = `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" loading="lazy" />`;
+  } else if (project.preview?.length) {
+    media = `
+      <div class="project-preview">
+        <p class="prompt">$ cat workflow.txt</p>
+        <ol aria-label="Project workflow">
+          ${project.preview.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
+        </ol>
+      </div>
+    `;
+  }
+
+  const caseStudy = project.caseStudyId
+    ? `<a href="#${encodeURIComponent(project.caseStudyId)}">case study</a>`
+    : "";
   const live = project.liveUrl
     ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noreferrer">live</a>`
     : "";
@@ -297,7 +325,7 @@ function projectTemplate(project, index) {
         <span>repo/${escapeHtml(slugify(project.name))}</span>
         <span>${String(index + 1).padStart(2, "0")}</span>
       </div>
-      <div class="project-media">${image}</div>
+      ${media ? `<div class="project-media">${media}</div>` : ""}
       <div class="project-body">
         <p class="project-type">${escapeHtml(project.type || "Project")}</p>
         <h3>${escapeHtml(project.name)}</h3>
@@ -305,7 +333,7 @@ function projectTemplate(project, index) {
         <div class="tag-list">
           ${(project.stack || []).map((item) => `<span class="tag">${escapeHtml(item)}</span>`).join("")}
         </div>
-        <div class="project-links">${live}${repo}</div>
+        ${caseStudy || live || repo ? `<div class="project-links">${caseStudy}${live}${repo}</div>` : ""}
       </div>
     </article>
   `;
@@ -380,16 +408,6 @@ function slugify(value) {
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-}
-
-function asciiProject(index) {
-  const patterns = [
-    "+--------------+\\n| API  OK      |\\n| latency 42ms |\\n+--------------+",
-    "SELECT *\\nFROM builds\\nWHERE shipped = true;",
-    "git status\\nM ui.tsx\\nA api/routes.ts\\nDONE",
-  ];
-
-  return patterns[index % patterns.length];
 }
 
 function escapeHtml(value) {

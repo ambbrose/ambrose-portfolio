@@ -105,6 +105,20 @@
     "summary": "The strongest proof point in this portfolio is the Anoti AI backend: a FastAPI system designed to support AI-assisted coding workflows with real-time streams, provider routing, account controls, privacy safeguards, and a testable service architecture.",
     "problem": "AI coding products need more than a prompt box. They need reliable model access, streaming responses, user and workspace permissions, usage limits, safe context handling, and APIs that frontend teams can build against without guessing.",
     "role": "I worked as the backend engineer, shaping the API surface, real-time WebSocket flows, AI provider orchestration, authentication/subscription behavior, privacy handling, and automated backend test coverage.",
+    "requestFlow": [
+      {
+        "title": "IDE request",
+        "detail": "The IDE sends an AI task such as chat, code completion, or test generation."
+      },
+      {
+        "title": "Access and context",
+        "detail": "The FastAPI backend checks workspace access, subscription limits, and whether sensitive context can be used."
+      },
+      {
+        "title": "Route and stream",
+        "detail": "The backend routes the task to an eligible model and streams the response to the IDE over WebSocket."
+      }
+    ],
     "built": [
       "REST APIs for accounts, workspaces, AI workflows, subscriptions, and usage tracking.",
       "WebSocket streams for chat, code completion, code generation, editing, debugging, and test generation.",
@@ -128,7 +142,8 @@
       "stack": ["FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "Alembic", "WebSockets", "OpenAI", "Anthropic", "Gemini", "DeepSeek", "pytest"],
       "liveUrl": "",
       "repoUrl": "",
-      "image": "assets/portfolio-visual.png"
+      "caseStudyId": "case-study",
+      "preview": ["IDE request", "FastAPI access and context checks", "Model routing and response stream"]
     },
     {
       "name": "Learning Management System",
@@ -137,7 +152,7 @@
       "stack": ["Next.js", "React", "Prisma", "MongoDB", "Clerk", "Stripe", "Mux"],
       "liveUrl": "",
       "repoUrl": "https://github.com/ambbrose/learning-management-system",
-      "image": ""
+      "preview": ["Create a course", "Publish lessons", "Track student progress"]
     },
     {
       "name": "Discord-Style Collaboration App",
@@ -146,7 +161,7 @@
       "stack": ["Next.js", "Socket.io", "LiveKit", "Prisma", "MongoDB", "Clerk", "UploadThing"],
       "liveUrl": "",
       "repoUrl": "https://github.com/ambbrose/discord-clone",
-      "image": ""
+      "preview": ["Join a server", "Open a channel", "Send a real-time message"]
     },
     {
       "name": "Reddit-Style Community Platform",
@@ -155,7 +170,7 @@
       "stack": ["Next.js", "NextAuth", "Prisma", "MongoDB", "Upstash Redis", "Rich Text"],
       "liveUrl": "",
       "repoUrl": "https://github.com/ambbrose/reddit-clone",
-      "image": ""
+      "preview": ["Join a community", "Publish a post", "Discuss and vote"]
     },
     {
       "name": "E-commerce Admin and Storefront",
@@ -164,7 +179,7 @@
       "stack": ["Next.js", "Prisma", "MySQL", "Stripe", "Clerk", "Zustand"],
       "liveUrl": "",
       "repoUrl": "https://github.com/ambbrose/ecommerce-antonio-admin",
-      "image": ""
+      "preview": ["Manage the catalog", "Place an order", "View orders in admin"]
     }
   ]
 }

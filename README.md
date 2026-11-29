@@ -24,4 +24,6 @@ Edit:
 data/portfolio.json
 ```
 
+Run `node scripts/validate-content.mjs` before pushing to check the JSON, link formats, and local asset paths. Netlify runs the same check before publishing. The Python preview server does not need Node.
+
 The site is static and can be deployed on Netlify, GitHub Pages, Cloudflare Pages, or Vercel.

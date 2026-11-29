@@ -49,9 +49,9 @@ Get-NetTCPConnection -LocalPort 5500 -ErrorAction SilentlyContinue |
 1. Edit portfolio content in `data/portfolio.json`.
 2. Edit layout in `index.html`, behavior in `script.js`, and styling in `styles.css`.
 3. Preview locally with the Python server.
-4. Commit the change.
-5. Push to GitHub.
-6. Netlify redeploys automatically from `main`.
+4. Run `node scripts/validate-content.mjs` to check content and local asset paths.
+5. Commit and push to GitHub.
+6. Netlify checks the content and redeploys from `main` when validation passes.
 
 ## Launch Polish Checklist
 

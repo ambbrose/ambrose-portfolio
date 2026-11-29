@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = ""
+  command = "node --check script.js && node scripts/validate-content.mjs"
 
 [[headers]]
   for = "/*"

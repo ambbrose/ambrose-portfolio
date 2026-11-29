@@ -92,11 +92,11 @@
     />
     <link rel="stylesheet" href="styles.css?v=profile-photo" />
   </head>
-  <body id="top" class="preboot">
+  <body id="top">
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Portfolio home">
         <span class="prompt-mark">~/</span>
-        <span data-bind="profile.name">loading...</span>
+        <span data-bind="profile.name">Ambrose Aruwa</span>
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#projects">./projects</a>
@@ -105,13 +105,13 @@
         <a href="#contact">./contact</a>
       </nav>
       <div class="header-actions">
-        <div class="theme-switcher" aria-label="Theme selector">
+        <div class="theme-switcher" aria-label="Theme selector" hidden>
           <button type="button" data-theme-choice="matrix" aria-label="Use matrix theme" title="Matrix">M</button>
           <button type="button" data-theme-choice="amber" aria-label="Use amber theme" title="Amber">A</button>
           <button type="button" data-theme-choice="cyan" aria-label="Use cyan theme" title="Cyan">C</button>
           <button type="button" data-theme-choice="light" aria-label="Use light theme" title="Light">L</button>
         </div>
-        <a class="header-link" data-link="github" href="https://github.com" target="_blank" rel="noreferrer">
+        <a class="header-link" data-link="github" href="https://github.com/ambbrose" target="_blank" rel="noreferrer">
           git remote
         </a>
       </div>
@@ -133,16 +133,16 @@
               <span class="cmd">whoami</span>
             </p>
             <h1 id="hero-title">
-              <span data-bind="profile.role" data-typewrite="role">Software Engineer</span><span class="cursor" aria-hidden="true"></span>
+              <span data-bind="profile.role" data-typewrite="role">Backend-Focused Software Engineer</span><span class="cursor" aria-hidden="true"></span>
             </h1>
             <p class="hero-copy" data-bind="profile.headline" data-typewrite="headline">
-              Building web products, APIs, dashboards, and developer tools.
+              I build backend systems, AI-powered developer tools, and REST and WebSocket APIs.
             </p>
             <div class="terminal-output">
-              <p data-boot-line><span class="key">name</span>: <span data-bind="profile.name">Your Name</span></p>
-              <p data-boot-line><span class="key">availability</span>: <span data-bind="profile.availability">Available</span></p>
-              <p data-boot-line><span class="key">location</span>: <span data-bind="profile.location">Remote</span></p>
-              <p data-boot-line><span class="key">focus</span>: <span data-bind="profile.focus">Full-stack web apps</span></p>
+              <p data-boot-line><span class="key">name</span>: <span data-bind="profile.name">Ambrose Aruwa</span></p>
+              <p data-boot-line><span class="key">availability</span>: <span data-bind="profile.availability">Contact for availability</span></p>
+              <p data-boot-line><span class="key">location</span>: <span data-bind="profile.location">Abuja, Nigeria</span></p>
+              <p data-boot-line><span class="key">focus</span>: <span data-bind="profile.focus">Backend and AI systems</span></p>
             </div>
             <div class="hero-actions">
               <a class="button primary" href="#projects">$ ls projects</a>
@@ -164,9 +164,9 @@
             <p class="line"><span class="prompt">system</span> boot complete</p>
             <div class="status-grid" data-status></div>
             <div class="quick-links">
-              <a data-link="github" href="https://github.com" target="_blank" rel="noreferrer">github</a>
-              <a data-link="linkedin" href="https://www.linkedin.com" target="_blank" rel="noreferrer">linkedin</a>
-              <a data-link="resume" href="#" target="_blank" rel="noreferrer">resume</a>
+              <a data-link="github" href="https://github.com/ambbrose" target="_blank" rel="noreferrer">github</a>
+              <a data-link="linkedin" href="https://www.linkedin.com/in/ambrose-atuluku-b338571a1" target="_blank" rel="noreferrer">linkedin</a>
+              <a data-link="resume" href="assets/ambrose-aruwa-general-resume.pdf" target="_blank" rel="noreferrer">resume</a>
             </div>
           </div>
         </aside>
@@ -205,9 +205,10 @@
         <div class="section-heading">
           <p class="eyebrow">$ find ./projects -type f</p>
           <h2 id="projects-title">Selected repositories and shipped builds.</h2>
-          <p class="section-note">Edit <code>data/portfolio.json</code> to update project content.</p>
         </div>
-        <div class="project-grid" data-projects></div>
+        <div class="project-grid" data-projects>
+          <p><a data-link="github" href="https://github.com/ambbrose" target="_blank" rel="noreferrer">Browse my repositories on GitHub</a></p>
+        </div>
       </section>
 
       <section class="section split-section" id="stack" aria-labelledby="stack-title">
@@ -267,20 +268,19 @@
           <div class="terminal-screen compact">
             <p class="line">
               <span class="prompt">to</span>
-              <span data-bind="profile.email">hello@example.com</span>
+              <span data-bind="profile.email">ambrosearuwa@gmail.com</span>
             </p>
             <p class="body-copy" data-bind="profile.contactCopy">
               Tell me what you are building, the deadline, and where you need the most help.
             </p>
-            <a class="button primary" data-email-link href="mailto:hello@example.com">$ send email</a>
+            <a class="button primary" data-email-link href="mailto:ambrosearuwa@gmail.com">$ send email</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>&copy; <span id="year"></span> <span data-bind="profile.name">Your Name</span></span>
-      <span class="data-source">source: data/portfolio.json</span>
+      <span>&copy; <span id="year"></span> <span data-bind="profile.name">Ambrose Aruwa</span></span>
       <a href="#top">back to top</a>
     </footer>
 

@@ -10,6 +10,8 @@ async function init() {
   applyTheme(getSavedTheme());
   $("#year").textContent = new Date().getFullYear();
   bindThemeSwitcher();
+  $(".theme-switcher").hidden = false;
+  document.body.classList.add("preboot");
 
   try {
     const portfolio = await loadPortfolio();
@@ -18,7 +20,8 @@ async function init() {
     runBootSequence();
     scrollToCurrentHash();
   } catch (error) {
-    renderLoadError(error);
+    document.body.classList.remove("preboot");
+    console.warn("Could not load the portfolio content.", error);
   }
 }
 
@@ -136,7 +139,11 @@ async function loadPortfolio() {
     throw new Error(`Could not load ${DATA_URL}`);
   }
 
-  return response.json();
+  const portfolio = await response.json();
+  if (!portfolio?.profile) {
+    throw new Error(`Missing profile in ${DATA_URL}`);
+  }
+  return portfolio;
 }
 
 function renderPortfolio(portfolio) {
@@ -199,7 +206,9 @@ function renderStatus(items) {
 }
 
 function renderProjects(projects) {
-  $("[data-projects]").innerHTML = projects.map(projectTemplate).join("");
+  if (projects.length) {
+    $("[data-projects]").innerHTML = projects.map(projectTemplate).join("");
+  }
 }
 
 function renderCaseStudy(caseStudy) {
@@ -362,24 +371,6 @@ function renderMetrics(metrics) {
   $("[data-metrics]").innerHTML = metrics
     .map((metric) => `<span class="metric">${escapeHtml(metric)}</span>`)
     .join("");
-}
-
-function renderLoadError(error) {
-  const message = `
-    <article class="terminal-window load-error">
-      <div class="terminal-top">
-        <span class="dot red"></span>
-        <span class="terminal-title">load-error.log</span>
-      </div>
-      <div class="terminal-screen compact">
-        <p><span class="prompt">error</span> Could not load <code>${DATA_URL}</code>.</p>
-        <p>Run the site through a local server or deploy it to a static host. Raw file opening can block JSON fetches.</p>
-        <p class="muted">${escapeHtml(error.message)}</p>
-      </div>
-    </article>
-  `;
-
-  $("main").insertAdjacentHTML("afterbegin", message);
 }
 
 function scrollToCurrentHash() {
